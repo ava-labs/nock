@@ -4,9 +4,13 @@ updates:
     directory: '/'
     schedule:
       interval: 'monthly'
+    cooldown:
+      default-days: 7
 
   - package-ecosystem: 'npm'
     # Look for `package.json` and `lock` files in the `root` directory
     directory: '/'
     schedule:
       interval: 'monthly'
+    cooldown:
+      default-days: 7

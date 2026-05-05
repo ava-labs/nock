@@ -23,9 +23,11 @@ jobs:
       - name: Format
         run: npm run format:fix
       - name: Commit
+        env:
+          HEAD_REF: ${{ github.head_ref }}
         run: >
           git config user.email "github-actions@github.com"
           git config user.name "github-actions"
           git add .
           git commit -m "style: format files with Prettier" | true # ignore error if there are no changes to commit
-          git push origin HEAD:${{ github.head_ref }}
+          git push origin HEAD:${HEAD_REF}
